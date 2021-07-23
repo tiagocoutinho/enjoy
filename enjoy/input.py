@@ -496,10 +496,15 @@ def event_stream(fd):
 async def async_event_stream(fd, maxsize=1000):
     loop = asyncio.get_event_loop()
     queue = asyncio.Queue(maxsize=maxsize)
-    loop.add_reader(fd, lambda: queue.put_nowait(read_event(fd)))
+    def handle():
+        try:
+            queue.put_nowait(read_event(fd))
+        except OSError:
+            queue.put_nowait(None)
+    loop.add_reader(fd, handle)
     try:
-        while True:
-            yield InputEvent.from_struct(await queue.get())
+        while event := await queue.get():
+            yield InputEvent.from_struct(event)
     finally:
         loop.remove_reader(fd)
 
