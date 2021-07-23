@@ -38,7 +38,7 @@ setup(
     packages=find_packages(),
     test_suite="tests",
     tests_require=test_requirements,
-    python_requires=">=3.5",
+    python_requires=">=3.8",
     url="https://github.com/tiagocoutinho/enjoy",
     project_urls={
         "Documentation": "https://github.com/tiagocoutinho/enjoy",
