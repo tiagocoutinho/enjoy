@@ -516,7 +516,9 @@ def find_gamepads():
     for path in list_devices():
         with InputDevice(path) as dev:
             caps = dev.capabilities
-        if EventType.EV_ABS in caps and Key.BTN_GAMEPAD in caps.get(EventType.EV_KEY, ()):
+        if EventType.EV_ABS not in caps:
+            continue
+        if Key.BTN_GAMEPAD in caps.get(EventType.EV_KEY, ()):
             yield dev
 
 
