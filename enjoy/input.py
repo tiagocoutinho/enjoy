@@ -484,7 +484,10 @@ class InputDevice(object):
         Read event.
         Event must be available to read or otherwise will raise an error
         """
-        return InputEvent.from_struct(read_event(self._fileobj.fileno()))
+        return InputEvent.from_struct(read_event(self.fileno()))
+
+    def async_event_stream(self, maxsize=1000):
+        return async_event_stream(self.fileno(), maxsize=maxsize)
 
 
 def event_stream(fd):
